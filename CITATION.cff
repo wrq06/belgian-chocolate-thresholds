@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite the accompanying manuscript."
+title: "Exact constant-numerator stabilization thresholds through degree eight for the Belgian chocolate plant"
+repository-code: "https://github.com/wrq06/belgian-chocolate-thresholds"
+authors:
+  - family-names: "Wang"
+    given-names: "Ruiqi"
+preferred-citation:
+  type: unpublished
+  authors:
+    - family-names: "Wang"
+      given-names: "Ruiqi"
+  title: "Exact constant-numerator stabilization thresholds through degree eight for the Belgian chocolate plant"
+  year: 2026

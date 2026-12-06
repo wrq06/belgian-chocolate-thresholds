@@ -1,0 +1,633 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,top=22mm,bottom=23mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,graphicx,tikz,float}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\manuscriptauthor}{Ruiqi Wang}
+\hypersetup{pdftitle={Exact constant-numerator stabilization thresholds through degree eight for the Belgian chocolate plant},pdfauthor={\manuscriptauthor},pdfsubject={Fixed-order stabilization and boundary controllers}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\Ima}{\operatorname{Im}}
+\newcommand{\D}{D_6}
+\setlength{\emergencystretch}{1.8em}
+\raggedbottom
+\title{Exact constant-numerator stabilization thresholds through degree eight for the Belgian chocolate plant}
+\author{\manuscriptauthor}
+\date{December 6, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For the Belgian chocolate plant $(s^2-1)/(s^2-2\delta s+1)$, we determine the positive parameters admitting a stable controller with constant numerator and prescribed denominator degree through eight. The supremum is $\cos(\pi/10)$ in degrees four and five, $\sqrt{11/12}$ in degrees six and seven, and an algebraic number $0.95940993354298\ldots$ in degree eight. All three endpoints are excluded. A perturbation preserving the constant numerator makes the known sixth-order upper bound sharp. At degree seven, a coefficient inequality is incompatible with the distinct positive roots of the odd part of a Hurwitz denominator. At degree eight, the construction and the obstruction meet at a double root. We also determine the limiting controllers at these endpoints and the first-order rate at which a quintic controller approaches its threshold.
+\end{abstract}
+
+\noindent\textit{Keywords.} Belgian chocolate problem, fixed-order stabilization, Hurwitz polynomials, constant-numerator controllers.
+
+\section{Introduction}
+For a fixed controller order, how close can a stable controller bring the Belgian chocolate plant to its limiting parameter? Here the controller has a nonzero constant numerator. Increasing the denominator degree adds a pole, and one can preserve any previously feasible design by placing the additional pole sufficiently far into the left half-plane. The question is when the extra pole admits a strictly larger plant parameter.
+
+Set $a_\delta(s)=s^2-2\delta s+1$ and $b(s)=s^2-1$. A real polynomial is \emph{strictly Hurwitz} if all of its zeros have negative real part. For the plant $b/a_\delta$ and controller $y/x$, the closed-loop characteristic polynomial is
+\begin{equation}\label{eq:closed-loop}
+ Z(s)=a_\delta(s)x(s)+b(s)y.
+\end{equation}
+Let $S_{n,0}$ be the set of $\delta>0$ for which $x$ and $Z$ are strictly Hurwitz, with $x$ real and monic of degree exactly $n$ and $y$ a nonzero real constant.
+
+Burke, Henrion, Lewis and Overton constructed low-order stabilizers and observed a repeated-pole pattern at degree five \cite{burke}. He, Wang and Yu identified the fourth-order endpoint and excluded $\delta\ge 0.96$ at degree five \cite[Example~8 and Remark~6]{he}. Ji, Wang and Yu gave a continued-fraction bound, proved its sharpness through degree four and a strict gap thereafter, and obtained the sixth-order upper bound $\sqrt{11/12}$ \cite[Example~6.1 and Theorem~6.2]{ji}. Chang and Sahinidis gave examples of denominator degrees five through eight with numerator degrees two, two, three and four, respectively \cite[Appendix]{chang}. Charles and Boston used algebraic boundary configurations for the Belgian chocolate problem \cite{charles}. A fractional linear perturbation of such a configuration can raise the numerator degree. The perturbations below preserve the constant numerator.
+
+\subsection{Main result}
+Write $D=\cos(\pi/10)$ and $D_6=\sqrt{11/12}$. Define
+\begin{equation}\label{eq:endpoint-polynomial}
+ \begin{aligned}
+ P(A)={}&2304A^8-1536A^7-896A^6+1328A^4\\
+        &{}+896A^3-1016A^2-440A+89 .
+ \end{aligned}
+\end{equation}
+Its unique root $A_\dagger$ in $(21/25,841/1000)$ defines the endpoint
+\[d_\dagger=\sqrt{(1+A_\dagger)/2}=0.95940993354298\ldots.\]
+Section~\ref{sec:octic-family} verifies the isolating interval.
+
+\begin{theorem}\label{main}
+For $1\leq n\leq 4$ one has $S_{n,0}=(0,\cos(\pi/[2(n+1)]))$. The feasible sets at degrees four through eight satisfy
+\[
+ S_{4,0}=S_{5,0}=(0,D),\qquad S_{6,0}=S_{7,0}=(0,D_6),\qquad
+ S_{8,0}=(0,d_\dagger).
+\]
+The minimum denominator degree is six for $D\le\delta<D_6$ and eight for $D_6\le\delta<d_\dagger$.
+\end{theorem}
+
+Figure~\ref{fig:orders} shows the two intervals on which the minimum order changes. For example, $\delta=0.955$ first becomes feasible at degree six and $\delta=0.9594099$ at degree eight. The equalities between consecutive orders also have a limiting interpretation. In degrees five and seven, a real pole escapes to $-\infty$ as the parameter approaches the common endpoint, and the normalized controller converges to the preceding even-degree configuration.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=.77cm,y=.58cm,font=\small]
+\foreach \h/\p/\name/\endpoint in {3/3.056516/{4, 5}/D,2/9.427108/{6, 7}/D_6,1/11.409934/{8}/d_\dagger}{
+ \node[left] at (-.35,\h) {$n=\name$};
+ \draw[gray!40] (0,\h)--(13,\h);
+ \draw[line width=1.2pt,<-] (0,\h)--(\p,\h);
+ \draw[fill=white,line width=.8pt] (\p,\h) circle (2pt);
+ \node[above right,inner sep=1.3pt] at (\p,\h) {$\endpoint$};
+}
+\draw[gray,densely dotted] (7,.12)--(7,3.35);
+\draw[->] (0,0)--(13.35,0) node[right] {$\delta$};
+\foreach \p/\d in {0/0.948,3/0.951,7/0.955,10/0.958,13/0.961}{
+ \draw (\p,0)--(\p,-.12) node[below,font=\footnotesize] {$\d$};
+}
+\end{tikzpicture}
+\caption{Feasible parameters near the upper endpoints. Each dark interval continues to the left down to $\delta=0$ and excludes both endpoints. At the dotted line, $\delta=0.955$, a sextic denominator suffices.}\label{fig:orders}
+\end{figure}
+
+\subsection{Proof outline}
+Section~\ref{prelim} derives an interpolation identity for $Z$ at the two roots of $a_\delta$ and proves the formula through degree four. Section~\ref{sec:five} combines this identity with the phase of $x(i\omega)$ to exclude quintics above the quartic threshold. Section~\ref{sec:sixth} constructs strictly stabilizing sextics and determines their unique limit. Section~\ref{sec:seven} proves the seventh-order exclusion, and Section~\ref{sec:eight} matches the eighth-order construction to an upper bound at the same algebraic parameter. Appendix~\ref{app:cost} determines the sharp rate of approach at degree five. Appendix~\ref{app:checks} identifies the exact computations used in the proofs.
+
+\section{Interpolation and degree raising}\label{prelim}
+For positive $\delta\ge 1$ the identity $Z(1)=2(1-\delta)x(1)\le0$ rules out a Hurwitz pair, since a real monic Hurwitz polynomial has strictly positive coefficients. Work henceforth with $0<\delta<1$. Write $\theta=\arccos\delta$, $\zeta=e^{i\theta}$, and $C_j=\cos((j-1)\theta)$. For a real polynomial $P=\sum p_j s^j$, let
+\[
+ F_\delta(P)=\Rea\big(\zeta^{-1}P(\zeta)\big)=\sum_j p_j C_j .
+\]
+Since $b(\zeta)=2i\zeta\sin\theta$, the condition $F_\delta(P)=0$ is equivalent to the existence of a unique real $y$ such that $a_\delta$ divides $P-by$. In that case
+\[
+ y=\Ima(\zeta^{-1}P(\zeta))/(2\sin\theta).
+\]
+For rational computation, if $P\bmod a_\delta=u s+v$, then $F_\delta(P)=u+\delta v$ and, when this vanishes, $y=-v/2$. This moment constraint is equation (16) of \cite{ji}.
+\begin{lemma}\label{lift}
+$S_{n,0}\subseteq S_{n+1,0}$ for all $n\ge0$.
+\end{lemma}
+\begin{proof}
+Replace a feasible $x$ by $(1+\eta s)x$ with $\eta>0$ and keep $y$ fixed. The new closed loop is $Z+\eta s a_\delta x$. For $\eta$ small, Rouch\'e's theorem on disks in the open left half-plane preserves its original $n+2$ finite roots, counted with multiplicity. The remaining root is real by conjugation and equals $-1/\eta+O(1)$ by the coefficient of the next-to-leading term. Divide the new pair by $\eta$ to restore monicity.
+\end{proof}
+\subsection{A repeated-pole construction through degree four}
+\begin{proposition}
+For $1\le n\le4$, put $m=n+2$ and $d_n=\cos(\pi/[2(n+1)])$. Then $S_{n,0}=(0,d_n)$.
+\end{proposition}
+\begin{proof}
+For $\delta\ge1$ evaluate the closed loop at $s=1$. For $d_n\le\delta<1$, the moment identity ends at $j=m$ and all weights are nonnegative with $C_1=1$, excluding feasibility. To realize each $0<\delta<d_n$, use the interpolation construction of Ji, Wang and Yu, setting
+\[
+ \theta=\arccos\delta,\qquad p=(\theta+\pi/2)/m,\qquad
+ r=\frac{\sin(\theta-p)}{\sin p},\qquad
+ y=\frac{(\sin\theta/\sin p)^m}{2\sin\theta}.
+\]
+Here $0<p<\theta<\pi/2$, hence $r,y>0$. Writing $\zeta=e^{i\theta}$ gives $\zeta+r=(\sin\theta/\sin p)e^{ip}$. Consequently $N_y(s)=(s+r)^m+y(1-s^2)$ vanishes at $\zeta,\overline\zeta$, both in the open right half-plane.
+
+Fix $r>0$ and vary $Y\ge0$ in $N_Y(s)=(s+r)^m+Y(1-s^2)$. Its degree is always $m$, and $N_Y(0)>0$. A positive imaginary-axis zero $i\omega$ would require $(r+i\omega)^m$ to be negative real. Since $0<m\arg(r+i\omega)<m\pi/2\le3\pi$, only $m\arg(r+i\omega)=\pi$ is possible, at $\omega_0=r\tan(\pi/m)$. Thus the only critical gain is $Y_c=|r+i\omega_0|^m/(1+\omega_0^2)$. This imaginary-axis root and its conjugate are simple. Indeed, the derivative of $\operatorname{Im}(r+i\omega)^m$ at $\omega_0$ is $-|r+i\omega_0|^m m r/(r^2+\omega_0^2)\ne0$, and $Y(1+\omega^2)$ is real for real $\omega$.
+
+At $Y=0$ all roots are $-r$. Continuity of the roots as a multiset, together with their local boundedness for a monic polynomial, shows that the number of right-half-plane roots is constant on each interval avoiding $Y_c$. At $Y_c$ a strictly right-half-plane root would persist just below $Y_c$, so none can occur there. Its only axis roots are the two simple roots already described. Just above $Y_c$ every root other than this pair remains in the left half-plane, hence at most two roots enter the right half-plane, a bound valid for all $Y>Y_c$. At $Y=y$ the prescribed right-half-plane roots $\zeta,\overline\zeta$ already occur, so $y>Y_c$ and all other roots lie strictly in the left half-plane. This makes $x=N_y/a_\delta$ a strictly Hurwitz monic denominator, with $Z=(s+r)^m$.
+\end{proof}
+\section{The quintic threshold and its limiting controller}\label{sec:five}
+Put $U=\cos(\pi/12)$ and $\varphi=(1+\sqrt5)/2$.
+\begin{theorem}
+$S_{5,0}=(0,D)$.
+\end{theorem}
+\begin{proof}
+It suffices in the upper bound to consider $0<\delta<1$, since for $\delta\ge1$ evaluation at $s=1$ gives $Z(1)=2(1-\delta)x(1)\le0$, contrary to strict stability. Write $Z=\sum_{j=0}^{7}z_js^j$, with $z_7=1$. All $z_j$ are positive. For $\theta=\arccos\delta$ and $\zeta=e^{i\theta}$, the equation at $a_\delta(\zeta)=0$ gives $\zeta^{-1}Z(\zeta)=2iy\sin\theta$. Taking real parts gives the moment constraint of Ji, Wang and Yu,
+\[
+ \sum_{j=0}^7 C_jz_j=0,\qquad C_j=\cos((j-1)\theta).
+\]
+When $\delta\ge U$, all weights are nonnegative and $C_1=1$, which is impossible. For $D\le\delta<U$, one has $\pi/12<\theta\le\pi/10$. Only $C_7$ is negative. Since cosine decreases on $[0,\pi]$, $C_4\ge C_5>0$. Also
+\[
+ C_5+C_7=2\cos(5\theta)\cos\theta\ge0,
+ \qquad z_4+z_5\le z_7.
+\]
+The coefficient inequality follows by retaining $C_4z_4+C_5z_5$ on the positive side of the moment constraint.
+
+Write $x(i\omega)=E(t)+i\omega O(t)$, $t=\omega^2$, and put $h=4\delta^2-2\ge\varphi$. Comparing coefficients of $Z=a_\delta x+by$ from degree seven down through degree three gives
+\begin{align*}
+ O(t)={}&z_3+2\delta z_4+(h+1-t)z_5+2\delta(h-t)z_6\\
+ &+\big[t^2-(h+1)t+h^2+h-1\big]z_7 .
+\end{align*}
+The discriminant of the bracketed quadratic is $(1-h)(3h+5)<0$. Thus $O(t)>0$ on $0\le t\le h$, even if the $z_j$ for $j<7$ are only nonnegative.
+
+For the even part, use $z_1=x_1-2\delta x_0$ and the moment constraint to eliminate $x_0$ and $z_1$. The quadratic $E(t)=x_0-x_2t+x_4t^2$ then satisfies
+\begin{align*}
+ E(h)={}&\tfrac12(z_0+z_2)+\delta z_3-\tfrac12(h-1)z_4-\delta h z_5\\
+ &+\tfrac12(h^2-h-1)z_6+\delta(h^2-1)z_7,\\
+ E'(h)={}&-z_4-2\delta z_5+(h-1)z_6+2\delta h z_7,\\
+ x_4={}&z_6+2\delta z_7 .
+\end{align*}
+Now $h^2-1\ge h$ and $\delta h\ge(h-1)/2$. The bound $z_4+z_5\le z_7$ gives $E(h)\ge0$. Likewise $2\delta>1$ and $h>1$ give $E'(h)>0$. Hence $E(t)>0$ for $t>h$. The image $x(i\omega)$, $\omega>0$, therefore misses the negative real axis. A real monic strictly Hurwitz quintic has continuous argument starting at zero and tending to $5\pi/2$ because each factor $i\omega-\lambda$ has positive real part, and the initial arguments cancel in conjugate pairs. The argument must reach $\pi$, giving a contradiction.
+
+For every $0<\delta<D$ the quartic construction and Lemma~\ref{lift} give a strictly feasible quintic.
+\end{proof}
+
+\begin{proposition}
+Suppose $\delta_k\in S_{5,0}$ tends to $D$, and choose any monic feasible pair $(x_k,y_k)$ at each parameter. Write $Z_k=a_{\delta_k}x_k+by_k$ and $L_k=[s^6]Z_k$. Then $L_k\to+\infty$, and the following limits hold coefficientwise:
+\[
+ \frac{Z_k}{L_k}\longrightarrow s^6,\qquad
+ \frac{y_k}{L_k}\longrightarrow c_0=\frac{1}{2\sin(\pi/10)}=\varphi,\qquad
+ \frac{x_k}{L_k}\longrightarrow\frac{s^6-c_0b(s)}{a_D(s)} .
+\]
+Both $Z_k$ and $x_k$ have a single real root $-L_k+O(1)$, while their other roots converge as multisets to those of the indicated limiting polynomials.
+\end{proposition}
+\begin{proof}
+If some subsequence of $L_k$ were bounded, the moment constraint would bound $z_0,\ldots,z_5$ as well, since $C_0,\ldots,C_5$ are uniformly positive near $D$. Passing to a convergent subsequence gives a monic closed-loop limit of degree seven and, by division, a monic denominator limit of degree five. All roots of the latter have nonpositive real parts. At $\delta=D$ the coefficient argument above applies to nonnegative $z_j$ with $z_7=1$. It gives $O(t)>0$ up to $h$ and $E(t)>0$ above $h$. Moreover the imaginary part of the interpolation identity gives
+\[
+ x(0)=z_0+y
+ =\tfrac12z_0+\frac{1}{2\sin\theta}\sum_{j=2}^7z_j\sin((j-1)\theta)>0
+ \quad(\theta=\pi/10),
+\]
+where the $j=7$ term is strictly positive. The denominator limit has no imaginary-axis root and is therefore strictly Hurwitz. The same negative-real-axis obstruction rules it out.
+
+Since $L_k\to\infty$, divide the moment constraint by $L_k$. As $C_6\to0$, $z_7/L_k\to0$ and the first six weights stay bounded below by a positive constant, all $z_j/L_k$ with $j\le5$ tend to zero. This proves $Z_k/L_k\to s^6$. The imaginary part of $\zeta_k^{-1}Z_k(\zeta_k)=2iy_k\sin\theta_k$ gives the limit of $y_k/L_k$, because $\sin(5\pi/10)=1$. Monic division by $a_{\delta_k}$ then gives the limit of $x_k/L_k$. Rouch\'e's theorem on bounded disks symmetric as a collection under conjugation leaves exactly one unbounded real root in each polynomial. The coefficient identities $[s^6]Z_k=L_k$ and $[s^4]x_k=L_k+2\delta_k$, together with boundedness of the other roots, give the stated asymptotics.
+\end{proof}
+\section{The sixth-order threshold}\label{sec:sixth}
+\subsection{A constant-numerator construction}
+\begin{proposition}\label{construction}
+Every $D<\delta<\D$ admits a strictly stabilizing sixth-order constant-numerator controller.
+\end{proposition}
+\begin{proof}
+Put $h=4\delta^2-2$, so $\varphi<h<5/3$, where $\varphi=(1+\sqrt5)/2$. Define
+\[
+ P=(h^2-h-1)^{-1},\qquad H=(h-1)P,\qquad L_0=H-h .
+\]
+Direct multiplication gives the boundary configuration
+\begin{align}
+ x_0(s)&=(s^2+2\delta s+1)(s^4+H s^2+P),\quad y_0=P,\notag\\
+ Z_0(s)&=a_\delta x_0+b y_0=s^6(s^2+L_0).\label{evenfam}
+\end{align}
+Indeed, $a_\delta(s)a_\delta(-s)=s^4-hs^2+1$, and the definitions cancel the $s^4,s^2,1$ terms in $Z_0$. Let $u<v$ be the roots of $w^2-Hw+P$. Its value at $w=3$ is
+\[
+ (3h+1)(3h-5)/(h^2-h-1)<0 .
+\]
+Both roots are positive, with $u<3<v$. The identity $H-6=(5-3h)(2h+1)P>0$ gives $L_0>13/3$. Thus $k=L_0-3>0$. Put
+\begin{align}
+ B_\epsilon&=(s+\epsilon)^6,\qquad
+ L(\epsilon)=-\frac{F_\delta(B_\epsilon(s^2+2k\epsilon s))}{F_\delta(B_\epsilon)},\notag\\
+ Z_\epsilon&=B_\epsilon(s^2+2k\epsilon s+L(\epsilon)).
+ \label{damped}
+\end{align}
+At zero, $F_\delta(s^6)=\cos(5\theta)>0$ and $L(0)=L_0$. Consequently $L$ is real analytic nearby and $Z_\epsilon$ is strictly Hurwitz for all sufficiently small $\epsilon>0$. Interpolation gives a real analytic $y_\epsilon\to P$ and a monic sextic $x_\epsilon=(Z_\epsilon-b y_\epsilon)/a_\delta$.
+
+At $\epsilon=0$ the two roots of $s^2+2\delta s+1$ already lie in the left half-plane. Consider the other four roots of $x_0$, namely $\pm i\sqrt{u}$ and $\pm i\sqrt{v}$. They are simple. At $s=i\sqrt w$ with $w=u$ or $v$, differentiate a root of $Z_\epsilon-b y_\epsilon$. Its denominator in the implicit derivative is
+\[
+ \partial_s(Z_0-b y_0)=2i\sqrt w\,(w^2+h w+1)(H-2w).
+\]
+The terms involving $L'(0)$ and $y'_0$ are real on the imaginary axis, so they make no contribution to the real part of the root velocity. The odd part of $\partial_\epsilon Z_\epsilon|_0$ is $6L_0 s^5+(6+2k)s^7$. Hence
+\[
+ \Rea s'(0)=-\frac{L_0 w^2(3-w)}{(w^2+h w+1)(H-2w)}<0 .
+\]
+Indeed $H=u+v$ and $u<3<v$. Conjugation gives the same inward motion at the negative frequencies. All six roots of $x_\epsilon$ are therefore strictly stable for sufficiently small positive $\epsilon$.
+\end{proof}
+\paragraph{Feasibility at $\delta=D$.}
+Formula \eqref{damped} is singular at $\epsilon=0$ there. Take $r=1/20$, $c=1/5$, $B=(s+r)^6$ and set $L=-F_\delta(B(s^2+cs))/F_\delta(B)$, $Z=B(s^2+cs+L)$. This time $r$ is fixed. Rational interval arithmetic on $I=[0.951056516,0.951056517]$ gives $6.32<L<6.33$, $15.72<y<15.74$. The following entries enclose the first column of the Routh array of $x=(Z-by)/a_\delta$, in the displayed order.
+\[
+ 1,\ (2.40,2.41),\ (2.28,2.29),\ (4.84,4.86),\ (6.68,6.69),\ (1.97,1.99),\ (15.72,15.74).
+\]
+The identity $16D^4-20D^2+5=0$, a sign change, and monotonicity isolate $D$ in $I$. The exact arithmetic is reproduced in \texttt{verify\_seam.py}. Positivity of $L,c,r$ certifies $Z$, and positivity of the Routh column certifies $x$ on all of $I$. For $0<\delta<D$ apply Lemma~\ref{lift} to a feasible quartic. At and above $\D$, the exclusion is Example~6.1 of \cite{ji}. Section~\ref{sec:limit} gives the coefficient calculation. This proves the sixth-order part of Theorem~\ref{main}.
+\paragraph{A rational controller for $\delta=191/200$.}
+With $\delta=191/200$, use
+\[
+ Z=(s+1/100)^6(s^2+s/50+L),\quad
+ L=\frac{106042135245006}{17499926790191},\quad
+ y=\frac{52814582494169991319552}{4272443064011474609375}.
+\]
+The controller is unambiguously specified by $x=(Z-by)/a_\delta$. Its six Hurwitz leading minors, rounded for scale, are $1.99,2.33543,2.04268,10.1182,4.72336,58.3886$. The source supplement verifies the signs and exact division with rational arithmetic. A second certificate at $\delta=0.9574271$ uses $r=10^{-8}$ and $c=(8/3)r$.
+\subsection{The upper bound and the unique limiting controller}\label{sec:limit}
+The proof of the known sixth-order upper bound exposes a face of a polyhedral cone. Identifying which points of that face can arise from stable controllers determines the entire limiting controller.
+\begin{theorem}\label{rigid6}
+For any sequence $\delta_k\in S_{6,0}$ tending to $\D$, and any associated monic feasible pairs, the following limits hold coefficientwise:
+\[
+ (x_k,y_k,Z_k)\ \longrightarrow \big((s^2+3)^2(s^2+2\D s+1),\ 9,\ s^6(s^2+13/3)\big).
+\]
+\end{theorem}
+\begin{proof}
+Write $x(i\omega)=E(t)+i\omega O(t)$ with $t=\omega^2$. Define $p=x_1$, $q=x_3$, $r=x_5$, so $O(t)=p-qt+rt^2$. A strictly Hurwitz monic denominator of degree five or six has positive constant coefficient and continuous phase from $0$ to $5\pi/2$ or $3\pi$. It has $O(t)<0$ at phase $3\pi/2$.
+
+For fixed $\delta$, take $x_7=x_8=0$ and compute $x_5,x_3,x_1$ by the recurrence $x_{j-2}=z_j+2\delta x_{j-1}-x_j$ for $j=8,\ldots,3$. Let $V_k$ be the triple $(p,q,r)$ obtained when $Z=s^k$. For $z_j\ge0$, $\sum C_j z_j=0$, with all $C_j\ne0$, the cone of feasible coefficient vectors for this single constraint is generated by
+\[
+ g_{ij}=C_i e_j-C_j e_i,\qquad C_i>0>C_j.
+\]
+Indeed, the positive masses $C_i z_i$ and the negative masses $-C_j z_j$ have the same total. Pairing them gives a nonnegative representation by these rays. A zero weight adds its coordinate ray.
+
+For $\D<\delta<\cos(\pi/14)$, only indices $7,8$ can have a negative weight, and all positive indices precede them. Set $(p,q,r)=C_i V_j-C_j V_i$ for each active pair. One obtains $r>0$ and $4pr-q^2\ge0$. The calculation for the upper bound is recorded in \cite[Example~6.1]{ji}. Here it can also be verified as follows. Compute all fifteen candidate pairs $(i,j)$ with $j=7,8$, $0\le i<j$. The $r$ coordinate is $C_i$ for $j=7$, $2\delta C_i$ for $j=8$, $i<7$, and $C_6$ for $(7,8)$. Divide $4pr-q^2$ by $12\delta^2-11$ once if the division is exact. Each resulting polynomial is positive at $957/1000$ and has zero roots in $[957/1000,976/1000]$ by the rational Sturm calculation supplied in \texttt{verify\_six\_cone.py}. This interval contains the required range. Thus all the generators give $O(t)\ge0$, which contradicts strict stability. Isolated zero weights follow by openness of strict feasibility in $\delta$. At $\delta\ge\cos(\pi/14)$ below $1$, the moment constraint already precludes strict feasibility. Openness also rules out $\delta=\D$.
+
+At $\delta=\D$ there are fourteen active pairs. The exact entries $4pr-q^2$ below follow from the same recurrence.
+\begin{center}\small
+\begin{tabular}{c@{\hspace{10pt}}rrrrrrr}
+\toprule
+ & $i=0$ & $i=1$ & $i=2$ & $i=3$ & $i=4$ & $i=5$ & $i=6$\\
+\midrule
+$j=7$ & $55/9$ & $20/3$ & $55/9$ & $425/81$ & $880/243$ & $110/81$ & $0$\\
+$j=8$ & $1573/108$ & $143/9$ & $1573/108$ & $13585/972$ & $7865/729$ & $1144/243$ & $0$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Every $r$ is positive. Each of the two zero entries gives $O(t)=r(t-3)^2$.
+
+Normalize each $Z_k$ by the sum of its coefficients, and scale $x_k,y_k$ by the same positive factor. The normalized coefficient vectors of $Z_k$ lie in a compact simplex. For a subsequential limit $Z$, interpolation determines limiting $y,x$. Every finite root of a nonzero limit of stable polynomials has nonpositive real part, by Rouch\'e's theorem. Since $C_0,\ldots,C_6>0$ and $C_7,C_8<0$ at $\D$, either $z_7$ or $z_8$ is positive, and $x$ has degree five or six. Moreover
+\[
+ x(0)=z_0+y=\frac{z_0}{2}+\sum_{j=2}^8 z_j\frac{\sin((j-1)\theta)}{2\sin\theta}>0.
+\]
+If any ray with $i<6$ occurs with positive weight, then $O(t)>0$ for all real $t$. Hence $x$ has no imaginary-axis root and is strictly Hurwitz, contradicting the phase requirement above. Only $g_{6,7}$ and $g_{6,8}$ remain. On this face $Z=z_6s^6+z_7s^7+z_8s^8$, and the only possible nonzero imaginary roots of $x$ are at $\omega=\pm\sqrt3$. At $i\sqrt3$, the imaginary part of $Z-by$ equals $-27\sqrt3\,z_7$. Thus $z_7>0$ would again make $x$ strictly Hurwitz despite $O(t)\ge0$. It follows that $z_7=0$ and $z_8>0$.
+
+The moment constraint gives $z_6/z_8=13/3$. Direct substitution into $a_{\D} x+b y=Z$ gives $y/z_8=9$ and $x/z_8=(s^2+3)^2(s^2+2\D s+1)$. There is a unique normalized limit and its leading coefficient is positive. Undoing the normalization therefore proves convergence for the original monic sequence.
+\end{proof}
+\section{The seventh-order threshold and its limiting controller}\label{sec:seven}
+
+\begin{theorem}
+$S_{7,0}=S_{6,0}=(0,D_6)$.
+\end{theorem}
+
+\begin{proof}
+Lemma~\ref{lift} supplies every $0<d<D_6$. For the upper bound suppose $D_6\le d<1$, put $u=d^2$, $\theta=\arccos d$, and write
+\[
+  C_j=\cos((j-1)\theta),\quad T_k=\cos(k\theta),\quad
+  U_k=\sin((k+1)\theta)/\sin\theta.
+\]
+Here $\theta<\pi/10$. The interpolation identity at $e^{i\theta}$ yields $\sum_{j=0}^9 C_j z_j=0$ and $2y=\sum_{j=0}^9 U_{j-2} z_j$, where $z_j=[s^j]Z>0$. For $x_k=[s^k]x$ write $x_k=\sum_jv_{kj}z_j$. Expanding $(Z+(1-s^2)y)/a_d$ at zero gives
+\[
+ v_{0j}=\mathbf{1}_{\{j=0\}}+U_{j-2}/2,\qquad
+ v_{kj}=T_kU_{j-2}+\mathbf{1}_{\{j\le k\}}U_{k-j}
+ =\begin{cases}U_{k-1}C_j,&j\le k,\\ T_kU_{j-2},&j>k,\end{cases}
+ \quad(k\ge1).
+\]
+The term with $U_{k-j}$ is omitted for $j>k$. The last equality follows from sine subtraction.
+
+Write $x(i\omega)=E(t)+i\omega O(t)$ with $t=\omega^2$. For a strictly Hurwitz septic, the strictly increasing phase of $x(i\omega)$ takes successively the values $\pi/2,\pi,3\pi/2,2\pi,5\pi/2,3\pi$. Consequently the three roots $e_i$ of $E$ and the three roots $o_i$ of $O$ interlace as $e_1<o_1<e_2<o_2<e_3<o_3$. At $e_i$ and $o_i$, the cubic $dE+O$ has opposite signs. It therefore has three distinct positive roots. Let $A_k=dx_{2k}+x_{2k+1}$ for $0\leq k\leq3$. Factoring $dE+O=A_0\prod_{i=1}^3(1-r_it)$ gives
+\[
+ A_1^2-3A_0A_2=\tfrac12 A_0^2\sum_{i<j}(r_i-r_j)^2>0 .
+\]
+
+We show that the interpolation constraint forces the reverse inequality. Define
+\[
+ W_j=(dv_{0j}+v_{1j},\ dv_{2j}+v_{3j},\ dv_{4j}+v_{5j}),\qquad
+ H=d(3/2,\ 6u-4,\ 24u^2-28u+6).
+\]
+Replace $W_j$ by $W'_j=W_j+C_jH/(2d)$. The sum $\sum_j z_j W'_j=(A_0,A_1,A_2)$ is unchanged. We prove that every adjusted column belongs to the convex cone of positive triples $(p,q,r)$ satisfying $q^2\leq3pr$.
+
+For $j\geq4$, the coefficient formulas give
+\[
+ W'_j=H\big(U_{j-2}+C_j/(2d)\big)+(0,0,\eta_j),
+ \qquad \eta_4=3d,\quad\eta_5=1,\quad\eta_j=0\ (j\ge6).
+\]
+Indeed, at $j=4$ the two additional terms are $dU_0+U_1=3d$. At $j=5$ only $U_0=1$ remains. The scalar in parentheses is positive. If $C_j\geq0$ this follows at once from $0<(j-1)\theta<\pi$. Otherwise, with $k=j-1\le8$, one has $\sin((k+1)\theta)>0$, and
+\[
+ \sin(k\theta)+\frac{\sin\theta\cos(k\theta)}{2d}
+ \ \geq\ \sin(k\theta)+\sin\theta\cos(k\theta)
+ \ >\ \sin((k+1)\theta)>0 ,
+\]
+because $2d>1$. The second component of $H$ is positive and
+\[
+  3H_0H_2-H_1^2=d^2(12u-11)(6u-1)\geq0 .
+\]
+Thus $H$ and the indicated adjusted columns belong to the cone.
+
+For $j=0,1,2,3$, direct substitution gives
+\[
+ W_{j,1}=C_j(6u-1),\qquad W_{j,2}=C_j(24u^2-16u+1).
+\]
+The zeroth components, in order, are $3d/2,1,3d/2,3u$. Each is at least $C_j>0$. After adjustment the normalized column $W'_j/C_j$ consequently agrees in its last two entries with
+\[
+ L=(7/4,\ 9u-3,\ 36u^2-30u+4)
+\]
+and its zeroth entry is at least $L_0$. Here $3L_0L_2-L_1^2=108u^2-207u/2+12$ is increasing for $u\geq11/12$, and equals $63/8>0$ at the left endpoint. This proves the cone claim for all four columns.
+
+Closure under positive combinations follows from Cauchy--Schwarz, which gives $\sum z_j q_j\leq\sqrt{3}\sum z_j\sqrt{p_jr_j}\leq\sqrt{3(\sum z_jp_j)(\sum z_jr_j)}$. Hence $A_1^2\leq3A_0A_2$, as required for the contradiction.
+\end{proof}
+
+\begin{proposition}
+Let monic feasible seventh-order controllers approach $D_6$. In the corresponding $Z$, the coefficient $L=[s^8]Z$ tends to infinity, and
+\[
+ (x/L,y/L,Z/L)\longrightarrow
+ ((s^2+3)^2(s^2+2D_6s+1),\,9,\,s^6(s^2+13/3)).
+\]
+Each polynomial $x,Z$ has one real root $-L+O(1)$. All its other roots converge to the finite roots displayed above.
+\end{proposition}
+\begin{proof}
+Normalize $Z$ by the sum of its coefficients and pass to a subsequential limit. The limiting triples $W'_j$ give equality in the cone inequality, since the Newton inequality holds in the opposite direction along the sequence. The adjusted columns for $j\le5$ satisfy strict inequality at $D_6$. All adjusted columns have positive first and last components. Hence $z_0=\cdots=z_5=0$. The formulas at zero give $x_0=y>0$ and $x_k=2T_k y$ for $1\le k\le5$. Rescale the limit to $y=1$.
+
+The sum-of-squares identity shows that all three reciprocal roots of $D_6E+O$ tend to the same value $A_1/(3A_0)=1/3$. The coefficients here are those of the limiting polynomial. Along the sequence use $dE+O$ with the varying parameter $d$. Its three roots interlace the roots of $O$ as established above. Thus two roots of $O$ approach $3$, and both $O(3)$ and $O'(3)$ vanish in the limit. The coefficients through $x_5$ give
+\[
+ O(t)=2D_6(1-t/3)^2-x_7t^3 .
+\]
+It follows that $x_7=0$. Since $D_6E+O=3D_6(1-t/3)^3$, one gets $E=(1-t)(1-t/3)^2$ and hence $x=(s^2+2D_6s+1)(1+s^2/3)^2$. Substitution gives $Z=s^6(s^2+13/3)/9$. The projective limit is unique and its $s^8$ coefficient is positive. Its $s^9$ coefficient vanishes, forcing $L\to\infty$ in the original monic normalization. The real escaping root and its stated size follow by the same bounded-disk and root-sum argument as at degree five.
+\end{proof}
+\section{The exact eighth-order threshold}\label{sec:eight}
+\begin{theorem}
+With $d_\dagger$ defined by~\eqref{eq:endpoint-polynomial} and its isolating interval, the eighth-order feasible interval is $S_{8,0}=(0,d_\dagger)$.
+\end{theorem}
+The construction and obstruction below meet at the same zero of an explicit integer polynomial. We first exclude a range of large parameters with a three-coefficient test.
+\begin{lemma}
+No $\delta\ge \beta=\sqrt{(9+\sqrt{33})/16}$ is strictly feasible with a constant numerator at order eight.
+\end{lemma}
+\begin{proof}
+Take $n=8$ and $\beta\leq\delta<1$. Put $\theta=\arccos\delta$, $T_j=\cos(j\theta)$, $U_j=\sin((j+1)\theta)/\sin\theta$, and $C_j=\cos((j-1)\theta)$. Here $0<\theta<\pi/10$ since $\beta>\cos(\pi/10)$ (square both sides). Write $Z=\sum_{j=0}^{n+2}z_js^j$.
+
+As in the preceding section, expanding the interpolation identity gives $2y=\sum_j z_j\sin((j-1)\theta)/\sin\theta$. Expand $x=[Z+(1-s^2)y]/a_\delta$ about $s=0$, using
+\[
+ a_\delta^{-1}=\sum_{k\geq0}U_ks^k,\qquad
+ (1-s^2)a_\delta^{-1}=1+2\sum_{k\geq1}T_ks^k .
+\]
+For $k\geq1$ the contribution of $z_j$ to $x_k$ is $z_jv_{kj}$, where the sine subtraction identity gives
+\[
+ v_{kj}=
+ \begin{cases}
+ U_{k-1}C_j,&j\leq k,\\
+ T_k U_{j-2},&j>k .
+ \end{cases}
+\]
+All entries for $k=1,3,5$ are positive because even at the largest possible $j=10$ one has $(j-1)\theta<\pi$. We next show that each triple lies in the cone $v_3^2\leq 3v_1v_5$.
+
+For $j\leq3$ one has $v_{3j}=C_jU_2$, $v_{5j}=C_jU_4$ and $v_{1j}\geq C_j$. The last inequality is equality for $j=0,1,2$. For $j=3$ it follows from $2\delta^2\geq 2\delta^2-1$. For $j\geq4$ put $w=U_{j-2}$. Then $v_{1j}=\delta w$, $v_{3j}=T_3w$, and $v_{5j}\geq T_5w$. The last inequality has the positive excess $U_{5-j}$ at $j=4,5$ and is equality at every $j\geq6$. Writing $u=\delta^2$ reduces the two required sign checks to
+\begin{align*}
+ 3U_4-U_2^2 &=2(16u^2-14u+1)>0,\\
+ 3\delta T_5-T_3^2 &=2u(16u^2-18u+3)\geq0 .
+\end{align*}
+Indeed, $\beta^2$ is the larger root of the second parenthesized polynomial, and the first parenthesis exceeds the second by $4u-2>0$. Thus the cone inequality is strict for $j\leq5$, even at $\delta=\beta$. By Cauchy--Schwarz, $x_3\leq\sqrt{3}\sum_j z_j\sqrt{v_{1j}v_{5j}}\leq\sqrt{3x_1x_5}$ whenever $z_j\geq0$. The first inequality is strict if some $z_j>0$ for $j\leq5$.
+
+For a strictly Hurwitz $x$ of degree seven or eight, the argument of $x(i\omega)$ increases strictly from zero to $n\pi/2$. It therefore takes the values $\pi,2\pi,3\pi$ at distinct positive frequencies. The cubic odd part $O(t)=x_1-x_3t+x_5t^2-x_7t^3$ has three distinct positive roots. Write $O(t)=x_1\prod_{a=1}^3(1-r_at)$ with $r_a>0$. Newton's inequality takes the explicit form
+\[
+ x_3^2-3x_1x_5=\tfrac12x_1^2\sum_{a<b}(r_a-r_b)^2>0.
+\]
+This contradicts the coefficient estimate and excludes all $\delta\ge \beta$.
+
+\end{proof}
+
+\subsection{An algebraic eighth-order lower bound}
+\label{sec:octic-family}
+
+Recall the polynomial $P$ in~\eqref{eq:endpoint-polynomial} and its designated root $A_\dagger$. We prove that every
+\[
+  D_6\leq d<d_\dagger
+\]
+is strictly feasible with a degree-eight denominator and a constant numerator.
+Thus $\sup S_{8,0}\geq d_\dagger$, where
+$0.95940993354298<d_\dagger<0.95940993354300$.
+
+\paragraph{A boundary configuration.}
+Put $A=2d^2-1$, $B=4A^2-2A-1$, and $C=2A-1$. Write
+\[
+ Q(t)=t^3+Br\,t^2+Cr\,t+r,\qquad
+ v=Br/2-A,\qquad
+ f(A,r)=(Br-2A)^2-4\{1+(C-2AB)r\}.
+\]
+Throughout $5/6\le A\le841/1000$ the quadratic $f$ in $r$ has positive leading coefficient $B^2$ and negative constant coefficient $4(A^2-1)$, with $B>0$. It has exactly one positive root $r=r(A)$, a simple root depending analytically on $A$.
+For this choice direct multiplication gives
+\[
+  (t^2-2At+1)Q(t)+r(t-1)=t^3(t+v)^2 .
+\]
+Consequently $x_0(s)=a_d(-s)Q(s^2)$, $y_0=r$, and
+$Z_0(s)=s^6(s^2+v)^2$ satisfy the required polynomial identity.
+
+\paragraph{The three frequencies.}
+Elimination gives
+\[
+ \operatorname{Res}_r\!\left(f(A,r),\operatorname{disc}_t(Q)/r^2\right)=B^4P(A).
+\]
+The signs of the Sturm sequence of $P$ at $21/25$ are
+$(-,+,+,-,-,-,+,+,-)$ and at $841/1000$ are $(+,+,+,-,-,-,+,+,-)$.
+They establish uniqueness of $A_\dagger$. The same two sign vectors hold at
+$2(0.95940993354298)^2-1$ and $2(0.95940993354300)^2-1$ respectively, giving the displayed isolation for $d_\dagger$.
+
+At $A=21/25$, substituting $r=111$ and $1111/10$ in $f$ yields opposite signs, negative then positive. Thus $111<r<1111/10$. At both endpoints of this bracket, $7<v<8$ and the signs of $Q(-u)$ at $u=0,3,5,8,9$ are respectively $(+,-,+,+,-)$. These signs persist throughout the bracket because the evaluations are affine in $r$. The roots $-u_j$ of $Q$ can therefore be indexed so that
+\[
+   0<u_1<3<u_2<5<7<v<8<u_3<9 .
+\]
+Sturm counting gives no root of $P$ on $[5/6,21/25]$. Continuing from $21/25$ in both directions, the resultant excludes collisions for $5/6\le A<A_\dagger$, and $Q(0)=r>0$ excludes crossings at zero. The ordering $u_2<v<u_3$ also persists. Indeed, at any first contact $v=u_j>0$ the boundary identity gives
+\[
+ Q(-v)=\frac{(v+1)r}{v^2+2Av+1}>0 ,
+\]
+which rules out that contact.
+
+\paragraph{Damping the imaginary roots with a constant numerator.}
+Fix such an $A$. Put $\rho=(u_1+u_2)/2$ and $k=\tfrac32(v/\rho-1)>0$. Choose
+\[
+ Z_\epsilon(s)=(s+\epsilon)^6(s^2+2k\epsilon s+V(\epsilon))^2,\qquad V(0)=v .
+\]
+We choose $V$ to satisfy $F_d(Z_\epsilon)=0$, where $F_d(s^j)=C_j=\cos((j-1)\theta)$ and $\theta=\arccos d$. This is the condition that determines a unique real constant $y_\epsilon$ with $a_d\mid Z_\epsilon-b y_\epsilon$. At $\epsilon=0$ the equation in $V$ is
+$C_6V^2+2C_8V+C_{10}=0$. Since
+$C_8^2-C_6C_{10}=\sin^2(2\theta)>0$ and $C_6>0$, the implicit function theorem gives real analytic $V(\epsilon)$ near zero. $V(\epsilon)>0$ there.
+The numerator $y_\epsilon$ is continuous and tends to $r>0$. Set $x_\epsilon=(Z_\epsilon-b y_\epsilon)/a_d$.
+
+Let $i\omega$ be a root of $Q(s^2)$ with $u=\omega^2$ and $\omega>0$. Differentiating $a_dx_\epsilon=Z_\epsilon-b y_\epsilon$ along its simple root $s(\epsilon)$ gives
+\[
+  \operatorname{Re}s'(0)=
+  -\frac{\operatorname{Im}\,\partial_\epsilon Z_\epsilon(i\omega)|_{\epsilon=0}/\omega}
+  {2(u^2+2Au+1)Q'(-u)} .
+\]
+The contribution from $b(i\omega)y'_0$ is real.
+The numerator inside this fraction equals
+\[
+  2u^2(v-u)\{3v-(3+2k)u\}.
+\]
+The term involving $V'(0)$ is real at $i\omega$. Since $3v/(3+2k)=\rho$ and $u_1<\rho<u_2<v<u_3$, the displayed expression has signs $(+,-,+)$ at the three $u_j$. These match the signs of $Q'(-u_j)$, so all three conjugate pairs move to the open left half-plane. The remaining two roots of $x_0$ belong to $a_d(-s)$, which is strictly Hurwitz. The factors of $Z_\epsilon$ are strictly Hurwitz for all sufficiently small $\epsilon>0$. This proves strict feasibility throughout the claimed interval. Lemma~\ref{lift} and the degree-seven theorem also give the entire interval $(0,D_6)$.
+
+A reproducible rational instance at $d=9594099/10^7$ uses
+$\epsilon=10^{-8}$, $k=27/20$, $v_0=68043/10000$, and
+$H=(s+\epsilon)^6(s^2+2k\epsilon s+v_0)$.
+Set $L=-F_d(H(s^2+2k\epsilon s))/F_d(H)$ and
+$Z=H(s^2+2k\epsilon s+L)$. The eight Hurwitz minors of $x$ and ten of $Z$ are positive by exact rational arithmetic.
+
+\subsection{A matching eighth-order upper bound}
+\begin{theorem}
+For the root $A_\dagger$ defined above, no $\delta\ge d_\dagger=\sqrt{(1+A_\dagger)/2}$ is feasible at degree eight with a constant numerator.
+\end{theorem}
+\begin{proof}
+The preceding upper bound $\beta=\sqrt{(9+\sqrt{33})/16}$ reduces the proof to $d_\dagger\le d=\delta<\beta$. This lies in $I=[4797/5000,24/25]$. Put $h=4d^2-2$, $M=h-1$ and $N=h^2-h-1$. Write $x(i\omega)=E_x(t)+i\omega O_x(t)$ for $t=\omega^2$, and use the same convention for $Z$.
+
+\paragraph{A necessary positive crossing.}
+The increasing phase of a strictly Hurwitz octic gives three distinct positive roots $t_1<t_2<t_3$ of $O_x$, at phase $\pi,2\pi,3\pi$. Since
+\[
+ O_Z(t)=(1-t)O_x(t)-2dE_x(t),
+\]
+its signs at $t_2,t_3$ are $-,+$. Somewhere between them $O_Z$ crosses from negative to positive. At this crossing $E_Z(t)>0$ by the increasing phase of $Z$. Hence
+\begin{equation}
+ [(1-t)^2+4d^2t]O_x(t)>2dy(1+t),\qquad t_2<t<t_3 .
+ \label{eq:octic-positive-crossing}
+\end{equation}
+
+\paragraph{Bounding the critical point.}
+Throughout $I$ the positive moment weights have indices $0,\ldots,6$ and the negative ones $7,\ldots,10$. On the ray $z=C_i e_j-C_j e_i$, with $i\le6<j$, the imaginary interpolation identity gives $2y=\sin((j-i)\theta)/\sin\theta=U_{j-i-1}(d)>0$, where $U_k$ is the second-kind Chebyshev polynomial. Also $x_1,x_5>0$, $2x_3<3x_1$, and $x_3^2<4x_1x_5$ on all 28 rays. To verify these inequalities, set $x_9=x_{10}=0$ and apply $x_k=z_{k+2}+2dx_{k+1}-x_{k+2}$ for $k=8,\ldots,1$. The five polynomials $x_1,x_5,3x_1-2x_3,4x_1x_5-x_3^2,U_{j-i-1}$ on each ray are positive at the rational left endpoint and have zero roots throughout the closed interval $I$, by the exact checks in \texttt{verify\_octic\_upper.py}. The quadratic inequality is preserved by addition by Cauchy--Schwarz. The others are linear. We may henceforth rescale by $y>0$ to arrange $y=1$.
+
+Define $p(u)=x_1u^3-x_3u^2+x_5u$. The polynomial $p(u)-x_7=u^3O_x(1/u)$ has three distinct positive roots. Its larger critical point is
+\[
+ v=\frac{x_3}{3x_1}\left(1+\sqrt{1-\frac{3x_1x_5}{x_3^2}}\right)<3/4 .
+\]
+Here the real square root is strictly less than $1/2$ by the generator bound. For $b=1/t$ at the crossing in \eqref{eq:octic-positive-crossing}, $b$ lies between the smallest and middle roots. At the local minimum $v$ one has $p(v)-x_7<0$, so
+\[
+ 0<b<v,\qquad 0<b^3O_x(1/b)<p(b)-p(v).
+\]
+
+\paragraph{Comparison with a single cubic.}
+Coefficient comparison about $s=0$ gives, for $k=1,3,5$,
+\[
+ x_k=2T_k(d)+\sum_{j=0}^k U_{k-j}(d)z_j .
+\]
+Define $p_*(u)=2T_1(d)u^3-2T_3(d)u^2+2T_5(d)u
+=2d(u^3-Mu^2+Nu)$. We claim
+\[
+ p(b)-p(v)\ \le\ p_*(b)-p_*(v).
+\]
+The excess coefficient of each $z_j$ on the left is $b-v<0$ times
+\[
+ U_{5-j}-(b+v)U_{3-j}+(b^2+bv+v^2)U_{1-j},
+\]
+where a negative index denotes a missing term, with value zero. All six brackets are positive. For $j=2,3,4,5$ they are $2d(h-b-v)$, $h+1-b-v$, $2d$ and $1$, using $b+v<3/2<h$. For $j=0$ divide the bracket by $2d$, put $L=b+v$, and use $b^2+bv+v^2\ge3L^2/4$. The result is at least $h^2-1-hL+3L^2/4\ge2h^2/3-1>0$. For $j=1$ the analogous bound is $h^2+h-1-(h+1)L+3L^2/4\ge(2h^2+h-4)/3>0$.
+
+Since $p_*(v)<p_*(b)$ and $v>b$, the minimum of $p_*$ on $[b,\infty)$ occurs at its larger critical point
+\[
+ V=(M+\sqrt{M^2-3N})/3 .
+\]
+Also $W=M-2V>0$ because $h>5/3$ and $M^2-4(M^2-3N)=3(3h-5)(h+1)>0$. Factoring the cubic at its minimum gives
+$p_*(b)-p_*(V)=2d(b-V)^2(b-W)$. Restoring $t=1/b$, we conclude
+\[
+ O_x(t)<2d(1-Vt)^2(1-Wt).
+\]
+
+\paragraph{The discriminant.}
+Combining with \eqref{eq:octic-positive-crossing}, the polynomial
+\[
+  (t^2+ht+1)(1-Vt)^2(1-Wt)-(1+t)
+\]
+must take a positive value for $t>0$. Put $c=V^2W>0$. Since $2V+W=M$ and $V^2+2VW=N$, this polynomial is
+\[
+  t^3[-ct^2+(N-hc)t+hN-M-c].
+\]
+Consequently its discriminant $\Delta=(N-hc)^2+4c(hN-M-c)$ must be strictly positive.
+
+In fact $\Delta\le0$ on $d_\dagger\le d\le\beta$. Elimination of $V$ gives
+\[
+ \operatorname{Res}_V(3V^2-2MV+N,\Delta)
+ =N^4P(h/2),
+\]
+where $P$ is the degree-eight polynomial from the construction and $h/2=2d^2-1$. Its only zero on $I$ in the variable $d$ is $d_\dagger$, and $N>0$ there and throughout $I$. On the larger-critical-point branch the exact signs of $\Delta$ at $d=4797/5000$ and $d=1919/2000$ are positive and negative, respectively. This branch is continuous up to $\beta$, where its radical vanishes. The sign checks, root count and resultant identity are included in \texttt{verify\_octic\_upper.py}. Thus $\Delta=0$ at $d_\dagger$ and $\Delta<0$ above it through $\beta$. This contradicts the necessary crossing.
+\end{proof}
+
+\subsection{The limiting eighth-order controller}
+\begin{proposition}
+For any strictly feasible eighth-order sequence with $d\to d_\dagger$, divide the controller polynomials and the closed loop by the numerator $y$. Then the denominator converges coefficientwise to
+\[
+ (s^2+2d_\dagger s+1)(1+Vs^2)^2(1+Ws^2)
+\]
+with $V,W$ evaluated at $d_\dagger$ in the upper-bound proof. The limiting closed loop has the form $V^2W s^6(s^2+t_0)^2$, where $t_0$ is the double root of the residual quadratic in that proof.
+\end{proposition}
+\begin{proof}
+The normalization by $y$ gives a uniformly bounded family because in the fixed 28-ray representation every generator has $y$ bounded below by a positive constant on the closed interval under consideration. Let $b=1/t$ be a crossing as above, and pass to a convergent subsequence of coefficients, $b$ and $v$. Its limiting $x_1$ and $x_3$ are positive, by the strictly positive generator coordinates (for $x_3$ use its recurrence, or the strict positivity of $U_2C_j$ and $T_3U_{j-2}$ in the low-coefficient formula). Consequently the normalized reciprocal roots of $O_x$ are uniformly separated from zero. Their mean $m=x_3/(3x_1)$ is bounded below, and each is at least $m(1-2\sqrt{1-3x_1x_5/x_3^2})$, bounded away from zero by the strict generator inequalities. Thus $b$ is bounded away from zero and the crossing remains at finite $t$. Inequality \eqref{eq:octic-positive-crossing} bounds $b^3O_x(1/b)$ away from zero. In particular the limiting $b$ is strictly smaller than $v$.
+
+At $d_\dagger$ the canonical residual is nonpositive everywhere, while the limit of the actual crossing forces it to be nonnegative. Hence the comparison inequalities all become equalities. The six strict coefficient brackets force $z_0=\cdots=z_5=0$. The only minimizing $v>b$ for the canonical cubic is $V$, and equality at its minimum gives $x_7=p_*(V)$. The limiting odd part is therefore $2d_\dagger(1-Vt)^2(1-Wt)$. The crossing occurs at the repeated root $t_0$ of the residual quadratic. The crossing was between the second and third odd roots, so $1/V\le t_0\le1/W$. Positivity of $O_x(t_0)$ makes both inequalities strict.
+
+The first and second odd roots coalesce at $1/V$. An even root between them gives $E_x(1/V)=0$. Moreover $O_Z(t_0)=0$ gives $E_x(t_0)=(1-t_0)O_x(t_0)/(2d_\dagger)$. The even part already has its coefficients through $t^2$ fixed by $z_0=\cdots=z_5=0$. Its two remaining coefficients are uniquely determined by its values at the distinct positive points $1/V,t_0$. The polynomial $(1-t)(1-Vt)^2(1-Wt)$ has these values and low coefficients, proving the stated denominator limit. Substitution gives the closed-loop limit. Uniqueness gives convergence of the whole normalized sequence.
+\end{proof}
+\section{Conclusion}
+For a stable controller with constant numerator, the fifth and seventh denominator poles leave the feasible interval unchanged. The sixth pole increases its endpoint from $\cos(\pi/10)$ to $\sqrt{11/12}$, and the eighth raises it to $d_\dagger$. At the two plateaus the odd-degree limit loses a real pole to infinity. At degree eight, a repeated finite crossing instead determines the endpoint through~\eqref{eq:endpoint-polynomial}. The degree-raising lemma passes every parameter below $d_\dagger$ to degree nine. Determining whether the ninth pole increases the supremum requires a further argument.
+
+\section*{Acknowledgements}
+AI tools assisted with the derivations, the implementation of the exact arithmetic checks and the preparation of the manuscript.
+
+\appendix
+\section{The sharp cost of approaching the quintic boundary}\label{app:cost}
+Let $L=[s^6]Z$ for a monic quintic controller, and let $d_5(L)$ be the supremum of parameters admitting a strictly feasible pair with this prescribed coefficient, whenever the set is nonempty. Write $g=(1+\sqrt5)/2$.
+\begin{theorem}
+The set defining $d_5(L)$ is nonempty for all sufficiently large $L$, and
+\[
+ \lim_{L\to\infty} L\big(D-d_5(L)\big)=\lambda_*,
+ \qquad \lambda_*=\frac1{20g^3}.
+\]
+Moreover, along every feasible sequence satisfying $L\to\infty$ and $L(D-\delta)\to\lambda_*$, the closed-loop coefficients satisfy $z_0,\ldots,z_4\to0$ and $z_5\to g$.
+\end{theorem}
+\begin{proof}
+Put $S=\sin(\pi/10)=1/(2g)$ and $k=(g-1)/(2D)$. Consider any sequence of monic pairs with $L\to\infty$ and $\lambda=L(D-\delta)$ converging to a finite nonnegative number $\lambda_0$. We initially require the moment equation and nonnegative closed-loop coefficients, and subsequently impose strict stability. Since $C_6=T_5(\delta)$ has derivative $5/S$ at $D$, the moment equation bounds $z_0,\ldots,z_5$. On passing to a subsequence write their limits as $v_0,\ldots,v_5\ge0$. The limiting equation is
+\[
+ \sum_{j=0}^5 C_j(D)v_j=S+\frac5S\lambda_0,\qquad
+ v_5\le1+\frac5{S^2}\lambda_0 ,
+\]
+since $C_7(D)=-S$ and $C_5(D)=S$.
+
+Use the quintic formulas for $O,E$ and $h=4\delta^2-2$. Here $z_7=1$, so $O$ is monic quadratic. At $t=h$, its value tends to $B=v_3+2Dv_4+v_5+g>0$, and $O'(h)=-2\delta L+O(1)$. The discriminant is positive for large $L$ and the smaller root $t_1$ satisfies $L(t_1-h)\to B/(2D)$ (use the rationalized quadratic formula at $h$). The larger root $t_2$ is $2DL+O(1)$. Also $E'(h)=(h-1)L+O(1)$ and $[t^2]E=L+2\delta$. Since $\tfrac12(h^2-h-1)L\to-4D(2g-1)\lambda_0$, Taylor expansion yields
+\begin{align*}
+ \lim E(t_1)={}&\tfrac12(v_0+v_2)+(D+k)v_3+\tfrac12(g-1)v_4 \\
+ &-(Dg-k)v_5+Dg+kg-4D(2g-1)\lambda_0.
+\end{align*}
+If the denominator is strictly Hurwitz, its phase is strictly increasing, since the argument of every root factor has positive derivative. The first positive zero of $O$ therefore has phase $\pi$, so $E(t_1)<0$. The preceding limit, using $b=Dg-k>0$, is at least
+\[
+ k(g+1)-\left(4D(2g-1)+5b/S^2\right)\lambda_0.
+\]
+Consequently $\lambda_0\ge\lambda_*$. Indeed $D^2=(g+2)/4$ and $g^2=g+1$ reduce the ratio of the constant to the coefficient of $\lambda_0$ to $1/(20g^3)$. Equality forces $v_5=1+5\lambda_*/S^2=g$. The moment identity, with strictly positive coefficients, then forces $v_0=\cdots=v_4=0$. This applies to every convergent subsequence.
+
+Conversely fix $\lambda>\lambda_*$, let $\delta=D-\lambda/L$ and start with
+\[
+ Z_0(s)=s^5(s^2+Ls+v),\qquad v=-\frac{C_6 L+C_7}{C_5}.
+\]
+For large $L$, $v\to1+5\lambda/S^2>0$. The moment condition uniquely determines a real constant $y$ for which $x=(Z_0-by)/a_\delta$ is a monic polynomial. For this family $v_0=\cdots=v_4=0$ in the limit, so $E(t_1)$ tends to the strictly negative lower bound just calculated. The normalized denominator tends coefficientwise to
+\[
+ (s^2+g)(s^2+2Ds+1),
+\]
+by the same interpolation/division limit as in the quintic compactness argument (or directly from $Z_0/L\to s^6$). Hence $E(0)>0$ for large $L$. Also $E(t_2)>0$ because the quadratic term is $(L+2\delta)t_2^2$ of order $L^3$, and the linear and constant coefficients of $E$ are $O(L)$. The imaginary part has signs $+,-,+$ on the three intervals cut out by $\sqrt{t_1},\sqrt{t_2}$. Because the real part is respectively negative and positive at these crossings, the unwrapped argument runs from zero to $5\pi/2$, with no imaginary-axis root. For a real quintic with $x(0)>0$ and no imaginary-axis roots, the net change on the positive imaginary axis is $(5-2N_R)\pi/2$, where $N_R$ counts open-right-half-plane roots with multiplicity (by the argument principle or direct factorization). Thus $x$ is strictly Hurwitz. The numerator is nonzero because $y/L\to g$.
+
+Finally replace the boundary polynomial $Z_0$ by
+\[
+ Z_r(s)=(s+r)^5\big(s^2+(L-5r)s+v(r)\big).
+\]
+The coefficient of $s^6$ remains $L$. The moment equation is linear in $v(r)$ with coefficient $C_5\ne0$ at $r=0$, so $v(r)\to v(0)=v>0$ as $r\downarrow0$. For sufficiently small $r>0$ (depending on $L$), $Z_r$ is strictly Hurwitz, and the denominator and nonzero numerator preserve strict feasibility by continuity. This works for every sufficiently large $L$ and every fixed $\lambda>\lambda_*$, giving the stated limit for the supremum.
+\end{proof}
+\section{Exact computations}\label{app:checks}
+The accompanying Python scripts use SymPy and rational arithmetic. Table~\ref{tab:scripts} lists the finite calculations to which they apply. The construction script prints all coefficients and Hurwitz minors when invoked with \texttt{--full}. The phase, perturbation and compactness arguments appear in the proofs.
+
+The code and manuscript source are available on GitHub.\par\noindent\url{https://github.com/wrq06/belgian-chocolate-thresholds}
+
+\begin{table}[H]
+\centering\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Script & Calculation \\
+\midrule
+\texttt{verify\_construction.py} & Rational Hurwitz determinants and an independent Routh test \\
+\texttt{verify\_seam.py} & Rational interval enclosures at $\delta=D$ \\
+\texttt{verify\_six\_cone.py} & Sixth-order coefficient rays and their signs \\
+\texttt{verify\_seven.py} & Seventh-order coefficient-cone inequalities \\
+\texttt{verify\_octic\_family.py} & Eighth-order lower bound and rational witness \\
+\texttt{verify\_octic\_upper.py} & Finite inequalities in the eighth-order upper bound \\
+\texttt{verify\_identities.py} & Auxiliary symbolic identities \\
+\bottomrule
+\end{tabular}
+\caption{Exact checks accompanying the proofs.}\label{tab:scripts}
+\end{table}
+
+\begin{thebibliography}{9}
+\bibitem{burke} J. V. Burke, D. Henrion, A. S. Lewis and M. L. Overton. Stabilization via nonsmooth, nonconvex optimization. \emph{IEEE Trans. Automatic Control} 51 (2006), 1760--1769. \href{https://sites.math.washington.edu/~burke/papers/reprints/56-stabalization.pdf}{Author copy}.
+\bibitem{he} G. He, L. Wang and W. Yu. French champagne and Belgian chocolate problems in simultaneous stabilization of linear systems. \emph{IFAC Proceedings Volumes} 41 (2008), 1105--1110. \href{https://skoge.folk.ntnu.no/prost/proceedings/ifac2008/data/papers/1511.pdf}{Proceedings copy}.
+\bibitem{chang} Y. Chang and N. V. Sahinidis. Global optimization in stabilizing controller design. \emph{Journal of Global Optimization} 38 (2007), 509--526. \href{https://doi.org/10.1007/s10898-006-9092-2}{DOI: 10.1007/s10898-006-9092-2}.
+\bibitem{charles} Z. Charles and N. Boston. Exploiting algebraic structure in global optimization and the Belgian chocolate problem. \emph{Journal of Global Optimization} 72 (2018), 241--254. \href{https://arxiv.org/abs/1708.08114}{arXiv:1708.08114}.
+\bibitem{ji} X. Ji, L. Wang and W. Yu. The exact stabilizability threshold for the Belgian chocolate problem. Preprint (2026), Example~6.1, equation~(16), and Theorem~6.2. \href{https://arxiv.org/html/2611.38786v1}{arXiv:2611.38786v1}.
+\end{thebibliography}
+\end{document}
