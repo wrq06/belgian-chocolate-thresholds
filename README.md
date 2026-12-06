@@ -25,6 +25,10 @@ Ruiqi Wang · Xi’an Jiaotong-Liverpool University
 
 Both archives include proof notes, explicit controllers, verification scripts, expected output and a SHA-256 manifest. Extract each archive into its own folder, install SymPy 1.14.0, and run `python run_checks.py` in that folder. The scripts reproduce the finite calculations. The asymptotic estimates have analytic proofs in the second archive. These research results have not been independently peer-reviewed.
 
+## Classification and exact order-six results
+
+[Download the research package](Gain_Margin_Classification_and_Exact_Order_Six.zip). For the stated class of real rational plants, the proof record classifies whether bounded-order stable controllers can approach the optimal gain margin. For the benchmark Q(s)=(s²−2s+2)/(s²−1), the package gives a degree-six stable minimum-phase controller and certificates excluding degrees at most five over the complete gain interval [0.72, 1.28]. It includes proof notes, code and replay output. The general proofs have not undergone independent peer review.
+
 ## Reproduce the computations
 
 Tested with Python 3.12 and SymPy 1.14.0. From the repository root, run
