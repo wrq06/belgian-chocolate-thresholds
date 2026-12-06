@@ -14,6 +14,17 @@ For the plant $(s^2-1)/(s^2-2\delta s+1)$, fix a controller $y/x(s)$ whose numer
 
 The manuscript gives the defining polynomial for $d_8$, the constructions below each endpoint and the corresponding upper bounds. The accompanying programs reproduce the finite calculations in the proofs.
 
+## Follow-up results, 6 December 2026
+
+Ruiqi Wang · Xi’an Jiaotong-Liverpool University
+
+| Research package | Main result | Start after extracting |
+| --- | --- | --- |
+| [Ten-pole gain threshold and order pairing](Belgian_Chocolate_Gain_Threshold_Certificates.zip) | At $d=24/25$, the exact symmetric gain-radius supremum at degree ten is about $3.8291943933\times10^{-9}$. The minimum degree jumps from ten to twelve at this threshold. For $0<d<1$, each even order $n\geq4$ and its successor have the same feasible radii. | `README.md` and `evidence/checks.md` |
+| [Stable-controller gain margins and controller complexity](Control_Gain_Margin_Complexity_Research.zip) | For a fixed real biproper scalar plant with one simple positive real pole, one simple nonreal conjugate pair of right-half-plane zeros and all other poles and zeros strictly stable, the gap to the limiting symmetric gain radius is $\Theta(\max\{N^{-2},M^{-3}\})$. The budgets are total controller degree $N$ and open-right-half-plane controller zeros $M$, counted with multiplicity. The bounds hold for sufficiently large budgets. | `README.md` and `core/stable_controller_budget.md` |
+
+Both archives include proof notes, explicit controllers, verification scripts, expected output and a SHA-256 manifest. Extract each archive into its own folder, install SymPy 1.14.0, and run `python run_checks.py` in that folder. The scripts reproduce the finite calculations. The asymptotic estimates have analytic proofs in the second archive. These research results have not been independently peer-reviewed.
+
 ## Reproduce the computations
 
 Tested with Python 3.12 and SymPy 1.14.0. From the repository root, run
